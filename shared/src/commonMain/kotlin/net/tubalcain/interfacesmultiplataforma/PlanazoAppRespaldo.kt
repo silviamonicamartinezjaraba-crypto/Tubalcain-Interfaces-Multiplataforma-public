@@ -40,12 +40,10 @@ import net.tubalcain.interfacesmultiplataforma.planazoApp.components.BuscadorEve
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.CategoriaChip
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoHorizontal
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.DatoRapidoVertical
+import net.tubalcain.interfacesmultiplataforma.planazoApp.components.EstadoVacioEventos
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.EventoCard
 import net.tubalcain.interfacesmultiplataforma.planazoApp.components.PanelContenido
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploAnimacion
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploClickable
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploCombinedClickable
-import net.tubalcain.interfacesmultiplataforma.planazoApp.ejemplos.EjemploModifiers
+import net.tubalcain.interfacesmultiplataforma.planazoApp.logic.filtrarEventos
 import net.tubalcain.interfacesmultiplataforma.planazoApp.model.Evento
 import net.tubalcain.interfacesmultiplataforma.planazoApp.theme.PlanazoTheme
 
@@ -100,6 +98,11 @@ fun PlanazoApp() {
     var busqueda by remember { mutableStateOf("") }
     var categoriaElegida by remember { mutableStateOf("Todos") }
     var mostrarDescripciones by remember { mutableStateOf(false) }
+    val hayFiltrosActivos = busqueda.isNotBlank() || categoriaElegida != "Todos"
+    val limpiarFiltros: () -> Unit = {
+        busqueda = ""
+        categoriaElegida = "Todos"
+    }
 
     // NAVEGACIÓN
     var pantalla by remember { mutableStateOf("lista") }
@@ -111,13 +114,15 @@ fun PlanazoApp() {
     var nombre by remember { mutableStateOf("") }
     var correo by remember { mutableStateOf("") }
     var inscrito by remember { mutableStateOf(false) }
+    var errorCorreo by remember { mutableStateOf(false) }
 
     // FILTRADO
-    val eventosFiltrados = eventos.filter { evento ->
-        evento.nombre.contains(busqueda, ignoreCase = true) &&
-                (categoriaElegida == "Todos" ||
-                        evento.categoria == categoriaElegida)
-    }
+    val eventosFiltrados = filtrarEventos(
+        eventos = eventos,
+        busqueda = busqueda,
+        categoriaElegida = categoriaElegida
+    )
+
 
     // SNACKBAR
     val snackbarHostState = remember { SnackbarHostState() }
@@ -236,12 +241,9 @@ fun PlanazoApp() {
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
-                            BotonLimpiarFiltros(
-                                onClick = {
-                                    busqueda = ""
-                                    categoriaElegida = "Todos"
-                                }
-                            )
+                            if (hayFiltrosActivos) {
+                                BotonLimpiarFiltros(onClick = limpiarFiltros)
+                            }
 
                             Button(
                                 onClick = {
@@ -269,31 +271,31 @@ fun PlanazoApp() {
                         )
                     }
 
-                    item {
+                    /*item {
                         EjemploModifiers()
-                    }
+                    }*/
 
-                    item {
+                    /*item {
                         Column(
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             EjemploClickable()
                             EjemploCombinedClickable()
                         }
-                    }
+                    }*/
 
-                    item {
-                        PanelContenido(
-                            titulo = "Ejemplos de componentes",
-                            modifier = Modifier.widthIn(max = 850.dp)
-                        ) {
-                            Text(
-                                text = "Un panel puede contener cualquier componente."
-                            )
+                    /* item {
+                         PanelContenido(
+                             titulo = "Ejemplos de componentes",
+                             modifier = Modifier.widthIn(max = 850.dp)
+                         ) {
+                             Text(
+                                 text = "Un panel puede contener cualquier componente."
+                             )
 
-                            EjemploAnimacion()
-                        }
-                    }
+                             EjemploAnimacion()
+                         }
+                     }*/
 
 
                     // LISTA DE EVENTOS
@@ -318,9 +320,9 @@ fun PlanazoApp() {
 
                     if (eventosFiltrados.isEmpty()) {
                         item {
-                            Text(
-                                "No se encontraron eventos",
-                                color = Color.LightGray
+                            EstadoVacioEventos(
+                                tieneBusqueda = busqueda.isNotBlank(),
+                                onLimpiarFiltros = limpiarFiltros
                             )
                         }
                     }
@@ -410,25 +412,26 @@ fun PlanazoApp() {
                                     )
                                 )
 
+
                                 OutlinedTextField(
                                     value = correo,
                                     onValueChange = {
                                         correo = it
+                                        errorCorreo = false
                                     },
                                     label = {
                                         Text("Correo electrónico")
                                     },
+                                    isError = errorCorreo,
+                                    supportingText = {
+                                        if (errorCorreo) {
+                                            Text(
+                                                "Introduce un correo válido, por ejemplo nombre@dominio.es"
+                                            )
+                                        }
+                                    },
                                     modifier = Modifier.fillMaxWidth(),
-                                    singleLine = true,
-                                    colors = OutlinedTextFieldDefaults.colors(
-                                        focusedTextColor = Color.White,
-                                        unfocusedTextColor = Color.White,
-                                        cursorColor = Color.White,
-                                        focusedLabelColor = morado,
-                                        unfocusedLabelColor = Color.LightGray,
-                                        focusedBorderColor = morado,
-                                        unfocusedBorderColor = Color.Gray
-                                    )
+                                    singleLine = true
                                 )
 
                                 Button(
@@ -442,15 +445,12 @@ fun PlanazoApp() {
                                                 }
 
                                                 correo.isBlank() -> {
-                                                    snackbarHostState.showSnackbar(
-                                                        "Introduce tu correo electrónico"
-                                                    )
+                                                    errorCorreo = true
                                                 }
 
-                                                !correo.contains("@") -> {
-                                                    snackbarHostState.showSnackbar(
-                                                        "Introduce un correo electrónico válido"
-                                                    )
+                                                !Regex("""^[^\s@]+@[^\s@]+\.[^\s@]+$""")
+                                                    .matches(correo.trim()) -> {
+                                                    errorCorreo = true
                                                 }
 
                                                 else -> {
