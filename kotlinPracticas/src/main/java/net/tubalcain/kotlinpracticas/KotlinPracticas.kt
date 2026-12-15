@@ -1,9 +1,9 @@
 package net.tubalcain.kotlinpracticas
 
-
 fun main() {
     clearConsole()
-    ejemplo02()
+    //ejemplo02()
+    net.tubalcain.kotlinpracticas.actividad02.main()
 }
 
 
