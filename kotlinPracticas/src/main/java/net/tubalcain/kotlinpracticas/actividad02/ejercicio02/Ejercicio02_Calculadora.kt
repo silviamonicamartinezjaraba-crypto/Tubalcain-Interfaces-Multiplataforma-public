@@ -1,6 +1,6 @@
-package net.tubalcain.kotlinpracticas.actividad02
+package net.tubalcain.kotlinpracticas.actividad02.ejercicio02
 
-/**fun main(){
+fun main(){
     val a: Double
     var b: Double
     a = 7.5
@@ -31,4 +31,4 @@ fun dividir(a: Double, b: Double): Double?{
     } else {
         return a / b
     }
-}*/
+}

@@ -1,11 +1,12 @@
 package net.tubalcain.kotlinpracticas.ejemplos
 
+import net.tubalcain.kotlinpracticas.actividad02.ejercicio04.main
 import net.tubalcain.kotlinpracticas.clearConsole
 
 fun main() {
     clearConsole()
     //ejemplo02()
-    net.tubalcain.kotlinpracticas.actividad02.main()
+    main()
 }
 
 

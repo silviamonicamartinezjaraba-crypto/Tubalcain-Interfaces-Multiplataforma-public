@@ -1,4 +1,4 @@
-package net.tubalcain.kotlinpracticas.actividad02
+package net.tubalcain.kotlinpracticas.actividad02.ejercicio01
 
 data class Usuario (
     val nombre: String,
@@ -7,7 +7,7 @@ data class Usuario (
     val estudiaProgramacion: Boolean
 )
 
-/**fun main(){
+fun main(){
 
     val nombre: String = "Silvia"
     val edad: Int = 26
@@ -34,4 +34,4 @@ data class Usuario (
      * y el otro usuario cuando lo creo le digo que me copie todo el usuario pero le digo
      * que la edad es 20.
      */
-}*/
+}

@@ -1,7 +1,7 @@
-package net.tubalcain.kotlinpracticas.actividad02
+package net.tubalcain.kotlinpracticas.actividad02.ejercicio03
 
 
-/**fun main(){
+fun main(){
     val nota: Double
     val notaValida: String
     nota = 7.0
@@ -23,4 +23,4 @@ fun esNotaValida(nota: Double): Boolean{
     } else {
         return false
     }
-}*/
+}

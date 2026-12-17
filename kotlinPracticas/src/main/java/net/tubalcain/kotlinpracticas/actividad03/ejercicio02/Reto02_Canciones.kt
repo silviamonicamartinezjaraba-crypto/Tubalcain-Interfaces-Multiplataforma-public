@@ -15,4 +15,15 @@ fun main() {
     )
 
     // Desarrolla aquí el ejercicio.
+    //Canciones obtenidas de + de 200 segundos
+    val canciones200Segs = canciones.filter { it.segundos > 200 }
+    //escribimos los títulos de las canciones obtenidas
+    println(canciones200Segs.map { it.titulo })
+    //Buscamos la canción Sol
+    val buscarCancion = canciones.find {
+        it.titulo == "Sol"
+    }
+    //Como puede ser nulable, en el caso de que sea nulo pone No encontrada,
+    // si cambio Sol por Aurora sale Aurora
+    println(buscarCancion?.titulo ?: "No encontrada")
 }

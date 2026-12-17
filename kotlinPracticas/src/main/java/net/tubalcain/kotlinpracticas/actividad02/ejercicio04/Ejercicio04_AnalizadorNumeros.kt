@@ -1,4 +1,4 @@
-package net.tubalcain.kotlinpracticas.actividad02
+package net.tubalcain.kotlinpracticas.actividad02.ejercicio04
 
 fun main(){
 val listaNums = listOf(4, 5, 8, -2, -3, -7, 0)
