@@ -8,6 +8,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.tooling.preview.Preview
 import net.tubalcain.interfacesmultiplataforma.actividad02.Ejercicio05_EstructuraPantalla
 import net.tubalcain.interfacesmultiplataforma.actividad02.Ejercicio06_Contador
+import net.tubalcain.interfacesmultiplataforma.actividad02.Ejercicio07_ComponenteReutilizable
 import net.tubalcain.interfacesmultiplataforma.planazoApp.screens.PlanazoApp
 
 class MainActivity : ComponentActivity() {
@@ -16,7 +17,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            Ejercicio06_Contador()
+            Ejercicio07_ComponenteReutilizable()
         }
     }
 }
