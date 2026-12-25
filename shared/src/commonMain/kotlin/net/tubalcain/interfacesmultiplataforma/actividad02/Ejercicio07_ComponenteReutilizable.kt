@@ -2,6 +2,7 @@ package net.tubalcain.interfacesmultiplataforma.actividad02
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Card
@@ -73,7 +74,9 @@ fun Ejercicio07_ComponenteReutilizable(
         disponible = true
     )
     Column(
-        modifier = modifier.padding(16.dp)
+        modifier = modifier
+            .fillMaxSize()
+            .padding(16.dp)
     ){
         TarjetaElemento(elemento = elemento1)
         TarjetaElemento(elemento = elemento2)
