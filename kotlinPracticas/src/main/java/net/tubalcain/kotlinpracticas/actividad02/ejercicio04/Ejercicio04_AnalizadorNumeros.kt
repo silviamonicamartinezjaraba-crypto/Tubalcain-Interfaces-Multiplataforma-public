@@ -9,13 +9,14 @@ sumarNum = 0
     for (num in listaNums){
         sumarNum = sumarNum + num
     }
-    println(sumarNum)
 
     val positivos: (Int) -> Boolean = {num -> num > 0}
     val pares: (Int) -> Boolean = {num -> num % 2 == 0}
 
-    println(positivos)
-    println(pares)
+    println("Positivos: " + recibir(listaNums, positivos))
+    println("Pares: " + recibir(listaNums, pares))
+    println("Lista de números: " + listaNums)
+    println("Suma: " + sumarNum)
 
 }
 fun recibir(listaNums: List<Int>, accion: (Int) -> Boolean): Int{

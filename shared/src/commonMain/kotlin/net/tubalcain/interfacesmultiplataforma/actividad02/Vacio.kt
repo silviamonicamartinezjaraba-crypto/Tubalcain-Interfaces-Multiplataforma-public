@@ -1,2 +1,0 @@
-package net.tubalcain.interfacesmultiplataforma.actividad02
-

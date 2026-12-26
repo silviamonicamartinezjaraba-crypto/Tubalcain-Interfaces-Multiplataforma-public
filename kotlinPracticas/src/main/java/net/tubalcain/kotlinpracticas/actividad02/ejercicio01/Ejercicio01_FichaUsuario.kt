@@ -9,9 +9,9 @@ data class Usuario (
 
 fun main(){
 
-    val nombre: String = "Silvia"
-    val edad: Int = 26
-    val altura: Double = 1.70
+    val nombre: String = "Anacleta"
+    val edad: Int = 22
+    val altura: Double = 1.73
     val estudiaProgramacion: Boolean = true
 
     var puntos: Int = 0
